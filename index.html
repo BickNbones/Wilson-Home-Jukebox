@@ -1,246 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#24150d">
-  <title>Wilson Home Jukebox</title>
-  <style>
-    :root {
-      --ink: #f6ead5;
-      --muted: #cbb895;
-      --walnut: #2a170e;
-      --wood: #4a2918;
-      --wood-light: #71452a;
-      --brass: #c59449;
-      --brass-light: #ecc67c;
-      --black: #100c09;
-      --panel: rgba(22, 14, 10, .88);
-      --line: rgba(222, 178, 103, .30);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      background:
-        linear-gradient(rgba(14,8,5,.64), rgba(14,8,5,.82)),
-        repeating-linear-gradient(90deg,
-          #3a2114 0 46px,
-          #48291a 47px 94px,
-          #321b11 95px 142px,
-          #512e1b 143px 190px);
-      display: grid;
-      place-items: center;
-      padding: 26px 14px;
-    }
-
-    .jukebox {
-      width: min(100%, 480px);
-      border: 1px solid var(--brass);
-      border-radius: 22px;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(64,36,22,.96), rgba(15,10,7,.98));
-      box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 0 4px rgba(255,255,255,.025);
-    }
-
-    .topbar {
-      height: 7px;
-      background: linear-gradient(90deg, #6d4826, var(--brass-light), #80552b, var(--brass), #5a361e);
-    }
-
-    .header {
-      position: relative;
-      padding: 34px 24px 26px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% -20%, rgba(229,174,88,.18), transparent 55%),
-        linear-gradient(rgba(35,20,12,.88), rgba(21,13,9,.96));
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header:after {
-      content: "";
-      display: block;
-      width: 92px;
-      height: 2px;
-      margin: 20px auto 0;
-      background: linear-gradient(90deg, transparent, var(--brass-light), transparent);
-    }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--brass-light);
-      font: 700 11px/1.2 Arial, sans-serif;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: Rockwell, "Roboto Slab", "Courier New", serif;
-      font-size: clamp(34px, 9vw, 52px);
-      line-height: .94;
-      letter-spacing: .035em;
-      text-transform: uppercase;
-      text-shadow: 0 3px 0 #25150d, 0 8px 25px rgba(0,0,0,.45);
-    }
-
-    .subtitle {
-      margin: 15px 0 0;
-      color: var(--muted);
-      font: 800 13px/1.2 Arial, sans-serif;
-      letter-spacing: .20em;
-      text-transform: uppercase;
-    }
-
-    .content { padding: 22px; }
-
-    .plaque {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(98,60,35,.34), rgba(34,20,13,.52));
-      box-shadow: inset 0 1px rgba(255,255,255,.05);
-    }
-
-    .plaque strong {
-      display: block;
-      font-family: Rockwell, Georgia, serif;
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: .09em;
-    }
-
-    .plaque span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .light {
-      width: 10px;
-      height: 10px;
-      flex: 0 0 10px;
-      border-radius: 50%;
-      background: #efb75e;
-      box-shadow: 0 0 13px rgba(239,183,94,.85);
-    }
-
-    .player-shell {
-      padding: 7px;
-      border: 1px solid rgba(220,174,96,.38);
-      border-radius: 16px;
-      background: #0e0b09;
-      box-shadow: inset 0 0 18px rgba(0,0,0,.6);
-    }
-
-    iframe {
-      display: block;
-      width: 100%;
-      height: 352px;
-      border: 0;
-      border-radius: 11px;
-    }
-
-    .spotify-link {
-      display: block;
-      margin-top: 16px;
-      padding: 15px 18px;
-      border: 1px solid var(--brass);
-      border-radius: 10px;
-      color: #1b110b;
-      background: linear-gradient(180deg, #e0b66e, #b77d35);
-      text-decoration: none;
-      text-align: center;
-      font: 900 14px/1 Arial, sans-serif;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.38);
-    }
-
-    .spotify-link:hover { filter: brightness(1.08); }
-    .spotify-link:focus-visible { outline: 3px solid #fff0b9; outline-offset: 3px; }
-
-    .house-rules {
-      margin: 21px 4px 4px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    .house-rules b {
-      color: var(--brass-light);
-      font-family: Arial, sans-serif;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .footer {
-      padding: 13px 18px 17px;
-      text-align: center;
-      color: #9e8c71;
-      font: 700 10px/1.4 Arial, sans-serif;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      border-top: 1px solid rgba(222,178,103,.13);
-    }
-
-    @media (max-width: 380px) {
-      body { padding: 12px 8px; }
-      .header { padding: 28px 16px 22px; }
-      .content { padding: 15px; }
-      iframe { height: 352px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wilson Home Jukebox</title>
+<style>
+:root{--cyan:#25dffc;--amber:#ffb832;--cream:#fff0c7;--brass:#b98135;--wood1:#44200f;--wood2:#180c07;--ink:#080706}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% 0,#4b2513 0,#1b0e08 47%,#070605 100%);padding:18px}
+.wrap{max-width:470px;margin:auto}.cabinet{position:relative;padding:13px;border-radius:42px 42px 25px 25px;background:linear-gradient(90deg,#35180b,#74421e 18%,#3b1a0d 48%,#784620 82%,#2b140a);box-shadow:0 24px 60px #000c,inset 0 0 0 2px #140905,inset 0 0 30px #d6862520;border:2px solid #a06c32}
+.cabinet:before{content:"";position:absolute;inset:8px;border-radius:35px 35px 19px 19px;border:3px solid var(--brass);box-shadow:0 0 9px #ffba3b66,inset 0 0 8px #000;pointer-events:none}
+.neonrail{position:absolute;inset:17px 18px auto;height:186px;border:3px solid var(--cyan);border-bottom-width:2px;border-radius:30px 30px 15px 15px;box-shadow:0 0 5px #fff,0 0 12px var(--cyan),0 0 24px #00bfe9aa,inset 0 0 13px #00cbff50;pointer-events:none;animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{filter:brightness(1.18);box-shadow:0 0 6px #fff,0 0 17px var(--cyan),0 0 34px #00bfe9cc,inset 0 0 17px #00cbff65}}
+.marquee{position:relative;margin:9px 9px 15px;padding:31px 16px 25px;text-align:center;border-radius:25px 25px 13px 13px;background:radial-gradient(ellipse at center,#301a0c 0,#140b07 72%);border:1px solid #986928;box-shadow:inset 0 0 30px #000,0 8px 15px #0008}
+.bulbs{display:flex;justify-content:space-around;position:absolute;left:20px;right:20px;top:10px}.bulb{width:6px;height:6px;background:#ffd16a;border-radius:50%;box-shadow:0 0 4px #fff5bf,0 0 10px #ff9e18}.brand{font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:clamp(35px,10vw,53px);line-height:.9;letter-spacing:2px;color:#f3fbff;-webkit-text-stroke:1px #8ff4ff;text-shadow:0 0 2px #fff,0 0 7px var(--cyan),0 0 15px #00cfff,0 0 27px #00a5e8}.jukebox{margin-top:12px;font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;font-size:34px;letter-spacing:7px;color:#ffd88c;text-shadow:0 2px #6d3a0e,0 0 8px #ffae24,0 0 18px #ff871555}.tag{margin-top:7px;font:700 12px/1.2 Arial,sans-serif;letter-spacing:4px;color:#d9c49a}
+.console{margin:0 13px 13px;padding:16px;border-radius:16px;background:linear-gradient(145deg,#17120f,#060606 75%);border:2px solid #7c572b;box-shadow:inset 0 0 20px #000,0 0 0 1px #bd8540}.rail{height:3px;border-radius:5px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 8px var(--cyan);margin:0 5px 14px}.section{text-align:center;color:#f2c46e;font:bold 12px Arial,sans-serif;letter-spacing:3px}.copy{text-align:center;color:#d9caa8;font:italic 14px Georgia,serif;margin:6px 0 14px}.player{overflow:hidden;border-radius:12px;border:1px solid #775122;background:#000;box-shadow:0 10px 22px #0009,0 0 12px #ffad2526}.player iframe{display:block;width:100%;height:352px;border:0}.open{display:block;margin-top:14px;padding:14px;text-align:center;text-decoration:none;color:#1a0d05;font:bold 14px Arial,sans-serif;letter-spacing:1.4px;border-radius:9px;background:linear-gradient(#ffd071,#bb7525);border:1px solid #ffe0a3;box-shadow:0 4px 0 #684019,0 0 13px #ffac2933}.rules{text-align:center;margin:19px 5px 3px;color:#d4bd91;font:12px/1.7 Arial,sans-serif;letter-spacing:.5px}.rules b{display:block;color:#efc46f;letter-spacing:3px;margin-bottom:3px}.footer{text-align:center;color:#8e7655;font:10px Arial,sans-serif;letter-spacing:2.5px;margin:14px 0 4px}@media(max-width:380px){body{padding:8px}.cabinet{padding:9px}.console{margin:0 8px 9px;padding:12px}.player iframe{height:330px}}@media(prefers-reduced-motion:reduce){.neonrail{animation:none}}
+</style>
 </head>
 <body>
-  <main class="jukebox">
-    <div class="topbar"></div>
-    <header class="header">
-      <p class="eyebrow">Est. at Home</p>
-      <h1>Wilson Home<br>Jukebox</h1>
-      <p class="subtitle">You Pick. You Play!</p>
+<main class="wrap">
+  <section class="cabinet" aria-label="Wilson Home Jukebox">
+    <div class="neonrail" aria-hidden="true"></div>
+    <header class="marquee">
+      <div class="bulbs" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
+      <div class="brand">WILSON HOME</div>
+      <div class="jukebox">JUKEBOX</div>
+      <div class="tag">YOU PICK. YOU PLAY!</div>
     </header>
-
-    <section class="content">
-      <div class="plaque">
-        <div>
-          <strong>House Selection</strong>
-          <span>Tap a track, pour something good, enjoy.</span>
-        </div>
-        <div class="light" aria-hidden="true"></div>
+    <section class="console">
+      <div class="rail"></div>
+      <div class="section">HOUSE SELECTION</div>
+      <div class="copy">Grab a drink. Pick a song. Don't kill the vibe.</div>
+      <div class="player">
+        <iframe src="https://open.spotify.com/embed/playlist/28ar2pauV6j3OL65amz7DC?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Wilson Home Jukebox Spotify playlist"></iframe>
       </div>
-
-      <div class="player-shell">
-        <iframe
-          src="https://open.spotify.com/embed/playlist/28ar2pauV6j3OL65amz7DC?utm_source=generator&theme=0"
-          title="Wilson Home Jukebox Spotify playlist"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-      </div>
-
-      <a class="spotify-link" href="https://open.spotify.com/playlist/28ar2pauV6j3OL65amz7DC" target="_blank" rel="noopener noreferrer">
-        Open in Spotify
-      </a>
-
-      <p class="house-rules">
-        <b>House Rules</b><br>
-        Pick something good &bull; Don't kill the vibe<br>
-        The house retains unlimited veto power.
-      </p>
+      <a class="open" href="https://open.spotify.com/playlist/28ar2pauV6j3OL65amz7DC" target="_blank" rel="noopener noreferrer">OPEN IN SPOTIFY</a>
+      <div class="rules"><b>HOUSE RULES</b>Pick something good • Keep it moving • Host retains veto power</div>
     </section>
-
-    <footer class="footer">The Wilson House &bull; Home Jukebox</footer>
-  </main>
+    <div class="footer">THE WILSON HOUSE • HOME JUKEBOX</div>
+  </section>
+</main>
 </body>
 </html>
